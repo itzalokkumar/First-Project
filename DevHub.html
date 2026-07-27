@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevHub — Hire developers & ethical hackers, or find real project work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="DevHub.css">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="container">
+        <a href="DevHub.html" class="brand"><span class="brand-mark"></span>DevHub</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="DevHub.html" class="active">Home</a></li>
+            <li><a href="developers.html">Find developers</a></li>
+            <li><a href="jobs.html">Browse projects</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthSlot"></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="eyebrow">Developer &amp; security talent marketplace</span>
+            <h1>Find the <span>builder</span> your project actually needs.</h1>
+            <p class="lead">DevHub connects app, software, web, frontend, backend and full stack developers — and ethical hackers — with people who have real work to ship. Post a project or list your skills in minutes.</p>
+            <div class="hero-actions">
+                <a href="register.html" class="btn btn-primary">Create a free account</a>
+                <a href="jobs.html" class="btn btn-ghost">Browse open projects</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><b>7</b><span>Specializations</span></div>
+                <div class="stat"><b>120+</b><span>Verified builders</span></div>
+                <div class="stat"><b>4.8/5</b><span>Avg. client rating</span></div>
+            </div>
+        </div>
+
+        <div class="diagram-frame">
+            <span class="corner-tl"></span><span class="corner-tr"></span>
+            <span class="corner-bl"></span><span class="corner-br"></span>
+            <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 5" style="stroke:var(--line-strong)">
+                    <line x1="240" y1="200" x2="240" y2="60"></line>
+                    <line x1="240" y1="200" x2="373" y2="157"></line>
+                    <line x1="240" y1="200" x2="322" y2="313"></line>
+                    <line x1="240" y1="200" x2="158" y2="313"></line>
+                    <line x1="240" y1="200" x2="107" y2="157"></line>
+                </g>
+
+                <circle cx="240" cy="200" r="48" style="fill:var(--blueprint)"></circle>
+                <text x="240" y="203" text-anchor="middle" style="fill:#fff;font-family:var(--font-display);font-size:13px;font-weight:700">DevHub</text>
+                <!-- <text x="240" y="212" text-anchor="middle" style="fill:#fff;font-family:var(--font-display);font-size:13px;font-weight:700">Hub</text> -->
+
+                <g>
+                    <circle cx="240" cy="60" r="32" style="fill:var(--panel);stroke:var(--blueprint);stroke-width:1.5"></circle>
+                    <text x="240" y="65" text-anchor="middle" style="fill:var(--blueprint);font-family:var(--font-mono);font-size:12px">FE</text>
+                </g>
+                <g>
+                    <circle cx="373" cy="157" r="32" style="fill:var(--panel);stroke:var(--blueprint);stroke-width:1.5"></circle>
+                    <text x="373" y="162" text-anchor="middle" style="fill:var(--blueprint);font-family:var(--font-mono);font-size:12px">BE</text>
+                </g>
+                <g>
+                    <circle cx="322" cy="313" r="32" style="fill:var(--panel);stroke:var(--blueprint);stroke-width:1.5"></circle>
+                    <text x="322" y="318" text-anchor="middle" style="fill:var(--blueprint);font-family:var(--font-mono);font-size:12px">FS</text>
+                </g>
+                <g>
+                    <circle cx="158" cy="313" r="32" style="fill:var(--panel);stroke:var(--blueprint);stroke-width:1.5"></circle>
+                    <text x="158" y="318" text-anchor="middle" style="fill:var(--blueprint);font-family:var(--font-mono);font-size:12px">EH</text>
+                </g>
+                <g>
+                    <circle cx="107" cy="157" r="32" style="fill:var(--panel);stroke:var(--blueprint);stroke-width:1.5"></circle>
+                    <text x="107" y="162" text-anchor="middle" style="fill:var(--blueprint);font-family:var(--font-mono);font-size:12px">APP</text>
+                </g>
+            </svg>
+            <p class="diagram-caption">// one profile, matched against six specializations</p>
+        </div>
+    </div>
+</header>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Specializations</span>
+            <h2>Every kind of builder, in one directory</h2>
+            <p>Whether you need one feature shipped or a full security review, filter by the specialization that matches the work.</p>
+        </div>
+        <div class="cat-grid">
+            <div class="cat-card">
+                <span class="tag-code">01 · APP</span>
+                <h3>App Developers</h3>
+                <p>iOS, Android and cross-platform builds.</p>
+            </div>
+            <div class="cat-card">
+                <span class="tag-code">02 · SW</span>
+                <h3>Software Developers</h3>
+                <p>Desktop tools, internal systems, automation.</p>
+            </div>
+            <div class="cat-card">
+                <span class="tag-code">03 · WEB</span>
+                <h3>Website Developers</h3>
+                <p>Marketing sites, e-commerce, CMS builds.</p>
+            </div>
+            <div class="cat-card">
+                <span class="tag-code">04 · FE</span>
+                <h3>Frontend Developers</h3>
+                <p>Interfaces, design systems, performance.</p>
+            </div>
+            <div class="cat-card">
+                <span class="tag-code">05 · BE</span>
+                <h3>Backend Developers</h3>
+                <p>APIs, databases, infrastructure.</p>
+            </div>
+            <div class="cat-card">
+                <span class="tag-code">06 · FS</span>
+                <h3>Full Stack Developers</h3>
+                <p>End-to-end ownership of a product.</p>
+            </div>
+            <div class="cat-card">
+                <span class="tag-code">07 · EH</span>
+                <h3>Ethical Hackers</h3>
+                <p>Penetration testing, audits, hardening.</p>
+            </div>
+            <div class="cat-card" style="display:flex;align-items:center;justify-content:center;">
+                <a href="developers.html" class="btn btn-signal btn-sm">View all →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">How it works</span>
+            <h2>Two sides, one workflow</h2>
+            <p>Developers list their specialization once. Clients post a project once. Matching happens through the directory and applications — no back-and-forth required to get started.</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <span class="step-num">FOR DEVELOPERS</span>
+                <h3>Create your profile</h3>
+                <p>Pick your specialization, list your skills and rate, and appear in the directory clients search.</p>
+            </div>
+            <div class="step">
+                <span class="step-num">FOR CLIENTS</span>
+                <h3>Post the project</h3>
+                <p>Describe the work, set a budget, and choose which specializations should see it.</p>
+            </div>
+            <div class="step">
+                <span class="step-num">BOTH SIDES</span>
+                <h3>Apply and hire</h3>
+                <p>Developers apply directly to projects. Clients review applicants from their dashboard and respond.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container" style="text-align:center;">
+        <span class="eyebrow" style="justify-content:center;">Get started</span>
+        <h2 style="margin-top:10px;">Ready to build, or ready to hire?</h2>
+        <p style="color:var(--ink-soft);max-width:52ch;margin:14px auto 26px;">Registration takes under a minute. You can switch how you use DevHub any time.</p>
+        <div class="hero-actions" style="justify-content:center;">
+            <a href="register.html" class="btn btn-primary">Sign up as a developer</a>
+            <a href="register.html" class="btn btn-ghost">Sign up as a client</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="DevHub.html" class="brand" style="color:#fff;"><span class="brand-mark"></span>DevHub</a>
+                <p>The marketplace where developers, engineers and ethical hackers find real project work.</p>
+            </div>
+            <div>
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="developers.html">Find developers</a></li>
+                    <li><a href="jobs.html">Browse projects</a></li>
+                    <li><a href="jobs.html">Post a project</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="developers.html">Frontend &amp; Backend</a></li>
+                    <li><a href="developers.html">Full Stack</a></li>
+                    <li><a href="developers.html">Ethical Hacking</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="register.html">Sign up</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DevHub. All rights reserved.</span>
+            <span>Demo project — no real data leaves your browser.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="DevHub.js"></script>
+</body>
+</html>

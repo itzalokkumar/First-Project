@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — DevHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="DevHub.css">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="container">
+        <a href="DevHub.html" class="brand"><span class="brand-mark"></span>DevHub</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="DevHub.html">Home</a></li>
+            <li><a href="developers.html">Find developers</a></li>
+            <li><a href="jobs.html">Browse projects</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthSlot"></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+</nav>
+
+<div class="auth-wrap">
+    <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p>Log in to manage your profile, applications or projects.</p>
+
+        <div id="formMessage"></div>
+
+        <form id="loginForm" novalidate>
+            <div class="field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Your password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        </form>
+
+        <p class="auth-switch">New to DevHub? <a href="register.html">Create an account</a></p>
+        <p class="auth-switch" style="margin-top:8px;">Demo login: <strong>priya.dev@example.com</strong> / <strong>demo1234</strong></p>
+    </div>
+</div>
+
+<script src="DevHub.js"></script>
+<script>
+    const form = document.getElementById("loginForm");
+    const formMessage = document.getElementById("formMessage");
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const result = DH.loginUser(email, password);
+        if (!result.ok) {
+            formMessage.innerHTML = `<div class="form-error">${result.error}</div>`;
+            return;
+        }
+        window.location.href = "dashboard.html";
+    });
+</script>
+</body>
+</html>

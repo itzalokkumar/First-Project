@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find developers — DevHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="DevHub.css">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="container">
+        <a href="DevHub.html" class="brand"><span class="brand-mark"></span>DevHub</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="DevHub.html">Home</a></li>
+            <li><a href="developers.html" class="active">Find developers</a></li>
+            <li><a href="jobs.html">Browse projects</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthSlot"></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+</nav>
+
+<section class="section" style="padding-bottom:0;">
+    <div class="container">
+        <span class="eyebrow">Directory</span>
+        <h1 style="font-size:30px;margin:10px 0 6px;">Find developers</h1>
+        <p style="color:var(--ink-soft);max-width:60ch;">Filter by specialization to shortlist people for your project.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container grid-2">
+        <aside class="filter-panel">
+            <h4>Specialization</h4>
+            <div class="filter-group" id="filterCategories"></div>
+
+            <h4>Search</h4>
+            <div class="filter-group">
+                <input type="search" id="searchInput" placeholder="Search by name or skill">
+            </div>
+
+            <button class="btn btn-ghost btn-sm btn-block" id="clearFilters" type="button">Clear filters</button>
+        </aside>
+
+        <div>
+            <div class="list-toolbar">
+                <span class="result-count" id="resultCount"></span>
+            </div>
+            <div class="card-list" id="devList"></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="DevHub.html" class="brand" style="color:#fff;"><span class="brand-mark"></span>DevHub</a>
+                <p>The marketplace where developers, engineers and ethical hackers find real project work.</p>
+            </div>
+            <div>
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="developers.html">Find developers</a></li>
+                    <li><a href="jobs.html">Browse projects</a></li>
+                    <li><a href="jobs.html">Post a project</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="developers.html">Frontend &amp; Backend</a></li>
+                    <li><a href="developers.html">Full Stack</a></li>
+                    <li><a href="developers.html">Ethical Hacking</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="register.html">Sign up</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DevHub. All rights reserved.</span>
+            <span>Demo project — no real data leaves your browser.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="DevHub.js"></script>
+<script>
+    const filterCategories = document.getElementById("filterCategories");
+    const activeCats = new Set();
+
+    DH.CATEGORIES.forEach((cat) => {
+        const label = document.createElement("label");
+        label.className = "filter-option";
+        label.innerHTML = `<input type="checkbox" value="${cat}"> ${cat}`;
+        label.querySelector("input").addEventListener("change", (e) => {
+            if (e.target.checked) activeCats.add(cat); else activeCats.delete(cat);
+            renderList();
+        });
+        filterCategories.appendChild(label);
+    });
+
+    document.getElementById("clearFilters").addEventListener("click", () => {
+        activeCats.clear();
+        filterCategories.querySelectorAll("input").forEach((i) => (i.checked = false));
+        document.getElementById("searchInput").value = "";
+        renderList();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderList);
+
+    function renderList() {
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const devs = DH.getUsers().filter((u) => u.role === "developer");
+
+        const filtered = devs.filter((d) => {
+            const matchesCategory = activeCats.size === 0 || d.categories.some((c) => activeCats.has(c));
+            const haystack = (d.name + " " + d.headline + " " + d.skills.join(" ")).toLowerCase();
+            const matchesQuery = !query || haystack.includes(query);
+            return matchesCategory && matchesQuery;
+        });
+
+        const list = document.getElementById("devList");
+        document.getElementById("resultCount").textContent = `${filtered.length} developer${filtered.length === 1 ? "" : "s"} found`;
+
+        if (filtered.length === 0) {
+            list.innerHTML = `<div class="empty-state"><h3>No developers match these filters</h3><p>Try clearing a filter or searching a different skill.</p></div>`;
+            return;
+        }
+
+        list.innerHTML = filtered.map((d) => `
+            <div class="dev-card">
+                <div class="dev-card-top">
+                    <div class="dev-identity">
+                        <div class="avatar-lg">${DH.initials(d.name)}</div>
+                        <div>
+                            <h3>${d.name}</h3>
+                            <div class="role">${d.headline || d.categories.join(", ")}</div>
+                        </div>
+                    </div>
+                    <div class="dev-meta">${d.rate || ""}<br>${d.location || ""}</div>
+                </div>
+                <p class="dev-bio">${d.bio || "This developer hasn't added a bio yet."}</p>
+                <div class="tag-row">
+                    ${d.categories.map((c) => `<span class="chip">${c}</span>`).join("")}
+                    ${d.skills.map((s) => `<span class="chip chip-signal">${s}</span>`).join("")}
+                </div>
+                <div class="card-actions">
+                    <a class="btn btn-ghost btn-sm" href="mailto:${d.email}">Contact</a>
+                    <a class="btn btn-primary btn-sm" href="jobs.html">Invite to a project</a>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    renderList();
+</script>
+</body>
+</html>

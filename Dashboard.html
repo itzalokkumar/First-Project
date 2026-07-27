@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — DevHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="DevHub.css">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="container">
+        <a href="DevHub.html" class="brand"><span class="brand-mark"></span>DevHub</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="DevHub.html">Home</a></li>
+            <li><a href="developers.html">Find developers</a></li>
+            <li><a href="jobs.html">Browse projects</a></li>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthSlot"></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+</nav>
+
+<div id="guestState" style="display:none;">
+    <section class="section" style="text-align:center;">
+        <div class="container">
+            <h1 style="font-size:26px;margin-bottom:10px;">You're not logged in</h1>
+            <p style="color:var(--ink-soft);margin-bottom:22px;">Log in to see your applications, projects and profile.</p>
+            <a href="login.html" class="btn btn-primary">Log in</a>
+        </div>
+    </section>
+</div>
+
+<div class="dash-shell" id="dashShell" style="display:none;">
+    <aside class="dash-side">
+        <div class="dash-profile">
+            <div class="avatar-lg" id="sideAvatar" style="width:42px;height:42px;font-size:14px;"></div>
+            <div>
+                <h3 id="sideName"></h3>
+                <div class="role" id="sideRole"></div>
+            </div>
+        </div>
+        <ul class="dash-nav" id="dashNav"></ul>
+    </aside>
+
+    <main class="dash-main">
+        <div id="devDashboard" style="display:none;">
+            <div class="dash-head">
+                <div>
+                    <h1>Welcome back<span id="devFirstName"></span></h1>
+                    <p>Here's how your profile is doing on DevHub.</p>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-box"><b id="statApplied">0</b><span>Applications sent</span></div>
+                <div class="stat-box"><b id="statAccepted">0</b><span>Accepted</span></div>
+                <div class="stat-box"><b id="statPending">0</b><span>Awaiting response</span></div>
+            </div>
+
+            <div class="dash-panel active" data-panel="applications">
+                <h2 style="font-size:18px;margin-bottom:14px;">My applications</h2>
+                <div id="applicationsList"></div>
+            </div>
+
+            <div class="dash-panel" data-panel="profile">
+                <h2 style="font-size:18px;margin-bottom:14px;">My profile</h2>
+                <div id="profileMessage"></div>
+                <form id="devProfileForm" novalidate>
+                    <div class="field">
+                        <label for="pHeadline">Headline</label>
+                        <input type="text" id="pHeadline">
+                    </div>
+                    <div class="field">
+                        <label for="pBio">Bio</label>
+                        <textarea id="pBio"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="pSkills">Skills (comma separated)</label>
+                        <input type="text" id="pSkills" placeholder="React, Node.js, PostgreSQL">
+                    </div>
+                    <div class="field">
+                        <label for="pRate">Rate</label>
+                        <input type="text" id="pRate" placeholder="e.g. ₹1,200/hr">
+                    </div>
+                    <div class="field">
+                        <label for="pLocation">Location</label>
+                        <input type="text" id="pLocation">
+                    </div>
+                    <div class="field">
+                        <label>Specialization</label>
+                        <div class="checkbox-grid" id="pCategories"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save profile</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="clientDashboard" style="display:none;">
+            <div class="dash-head">
+                <div>
+                    <h1>Welcome back<span id="clientFirstName"></span></h1>
+                    <p>Manage the projects you've posted and review applicants.</p>
+                </div>
+                <a href="jobs.html" class="btn btn-signal">Post a project</a>
+            </div>
+            <div class="stat-row">
+                <div class="stat-box"><b id="statJobs">0</b><span>Projects posted</span></div>
+                <div class="stat-box"><b id="statApplicants">0</b><span>Total applicants</span></div>
+                <div class="stat-box"><b id="statOpen">0</b><span>Currently open</span></div>
+            </div>
+
+            <div class="dash-panel active" data-panel="projects">
+                <h2 style="font-size:18px;margin-bottom:14px;">My projects</h2>
+                <div id="clientJobsList"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="DevHub.js"></script>
+<script>
+    const user = DH.currentUser();
+
+    if (!user) {
+        document.getElementById("guestState").style.display = "block";
+    } else {
+        document.getElementById("dashShell").style.display = "grid";
+        document.getElementById("sideAvatar").textContent = DH.initials(user.name);
+        document.getElementById("sideName").textContent = user.name;
+        document.getElementById("sideRole").textContent = user.role === "developer" ? "Developer" : "Client";
+
+        const dashNav = document.getElementById("dashNav");
+
+        if (user.role === "developer") {
+            document.getElementById("devDashboard").style.display = "block";
+            document.getElementById("devFirstName").textContent = ", " + user.name.split(" ")[0];
+
+            dashNav.innerHTML = `
+                <li><button class="active" data-panel="applications">My applications</button></li>
+                <li><button data-panel="profile">My profile</button></li>
+            `;
+
+            const apps = DH.getApplications().filter((a) => a.developerId === user.id);
+            const jobs = DH.getJobs();
+            document.getElementById("statApplied").textContent = apps.length;
+            document.getElementById("statAccepted").textContent = apps.filter((a) => a.status === "accepted").length;
+            document.getElementById("statPending").textContent = apps.filter((a) => a.status === "pending").length;
+
+            const list = document.getElementById("applicationsList");
+            if (apps.length === 0) {
+                list.innerHTML = `<div class="empty-state"><h3>No applications yet</h3><p>Browse open projects and apply to the ones that match your skills.</p></div>`;
+            } else {
+                list.innerHTML = apps.map((a) => {
+                    const job = jobs.find((j) => j.id === a.jobId);
+                    return `
+                    <div class="app-row">
+                        <div>
+                            <strong>${job ? job.title : "Project removed"}</strong><br>
+                            <span style="font-size:13px;color:var(--ink-soft);">Applied ${DH.timeAgo(a.appliedAt)}</span>
+                        </div>
+                        <span class="status-pill status-${a.status}">${a.status}</span>
+                    </div>`;
+                }).join("");
+            }
+
+            /* profile form */
+            const pCategories = document.getElementById("pCategories");
+            DH.CATEGORIES.forEach((cat, i) => {
+                const id = "pcat_" + i;
+                const tile = document.createElement("label");
+                tile.className = "checkbox-tile";
+                tile.setAttribute("for", id);
+                const checked = user.categories.includes(cat) ? "checked" : "";
+                tile.innerHTML = `<input type="checkbox" id="${id}" value="${cat}" ${checked}> ${cat}`;
+                pCategories.appendChild(tile);
+            });
+
+            document.getElementById("pHeadline").value = user.headline || "";
+            document.getElementById("pBio").value = user.bio || "";
+            document.getElementById("pSkills").value = (user.skills || []).join(", ");
+            document.getElementById("pRate").value = user.rate || "";
+            document.getElementById("pLocation").value = user.location || "";
+
+            document.getElementById("devProfileForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const users = DH.getUsers();
+                const idx = users.findIndex((u) => u.id === user.id);
+                users[idx].headline = document.getElementById("pHeadline").value.trim();
+                users[idx].bio = document.getElementById("pBio").value.trim();
+                users[idx].skills = document.getElementById("pSkills").value.split(",").map((s) => s.trim()).filter(Boolean);
+                users[idx].rate = document.getElementById("pRate").value.trim();
+                users[idx].location = document.getElementById("pLocation").value.trim();
+                users[idx].categories = Array.from(pCategories.querySelectorAll("input:checked")).map((i) => i.value);
+                DH.saveUsers(users);
+                document.getElementById("profileMessage").innerHTML = `<div class="form-success">Profile updated.</div>`;
+            });
+
+        } else {
+            document.getElementById("clientDashboard").style.display = "block";
+            document.getElementById("clientFirstName").textContent = ", " + user.name.split(" ")[0];
+
+            dashNav.innerHTML = `<li><button class="active" data-panel="projects">My projects</button></li>`;
+
+            const myJobs = DH.getJobs().filter((j) => j.clientId === user.id);
+            const allApps = DH.getApplications();
+
+            document.getElementById("statJobs").textContent = myJobs.length;
+            document.getElementById("statOpen").textContent = myJobs.filter((j) => j.status === "open").length;
+            const totalApplicants = allApps.filter((a) => myJobs.some((j) => j.id === a.jobId)).length;
+            document.getElementById("statApplicants").textContent = totalApplicants;
+
+            const list = document.getElementById("clientJobsList");
+            if (myJobs.length === 0) {
+                list.innerHTML = `<div class="empty-state"><h3>No projects posted yet</h3><p>Post your first project so developers can apply.</p></div>`;
+            } else {
+                list.innerHTML = myJobs.map((j) => {
+                    const applicants = allApps.filter((a) => a.jobId === j.id);
+                    const rows = applicants.length
+                        ? applicants.map((a) => `
+                            <div class="app-row">
+                                <div><strong>${a.developerName}</strong><br><span style="font-size:13px;color:var(--ink-soft);">${a.message}</span></div>
+                                <span class="status-pill status-${a.status}">${a.status}</span>
+                            </div>`).join("")
+                        : `<p style="font-size:13.5px;color:var(--ink-soft);padding:10px 0;">No applicants yet.</p>`;
+                    return `
+                    <div class="job-card" style="margin-bottom:14px;">
+                        <div class="job-card-top">
+                            <div>
+                                <h3>${j.title}</h3>
+                                <div class="client">${j.type} · posted ${DH.timeAgo(j.postedAt)}</div>
+                            </div>
+                            <div class="job-budget">${j.budget}</div>
+                        </div>
+                        <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px;">${rows}</div>
+                    </div>`;
+                }).join("");
+            }
+        }
+
+        dashNav.querySelectorAll("button").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                dashNav.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                document.querySelectorAll(".dash-panel").forEach((p) => p.classList.remove("active"));
+                document.querySelector(`.dash-panel[data-panel="${btn.getAttribute("data-panel")}"]`).classList.add("active");
+            });
+        });
+    }
+</script>
+</body>
+</html>

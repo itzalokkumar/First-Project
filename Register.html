@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — DevHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="DevHub.css">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="container">
+        <a href="DevHub.html" class="brand"><span class="brand-mark"></span>DevHub</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="DevHub.html">Home</a></li>
+            <li><a href="developers.html">Find developers</a></li>
+            <li><a href="jobs.html">Browse projects</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthSlot"></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+</nav>
+
+<div class="auth-wrap">
+    <div class="auth-card">
+        <h1>Create your account</h1>
+        <p>Join as a developer to find work, or as a client to hire.</p>
+
+        <div id="formMessage"></div>
+
+        <form id="registerForm" novalidate>
+            <div class="role-switch">
+                <input type="radio" name="role" id="roleDeveloper" value="developer" checked>
+                <label for="roleDeveloper">I'm a developer</label>
+                <input type="radio" name="role" id="roleClient" value="client">
+                <label for="roleClient">I'm hiring</label>
+            </div>
+
+            <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Alok Kumar" required>
+            </div>
+
+            <div class="field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" placeholder="City, Country">
+            </div>
+
+            <div class="field" id="categoryField">
+                <label>Your specialization</label>
+                <div class="checkbox-grid" id="categoryGrid"></div>
+                <p class="hint">Select at least one. You can update this later from your dashboard.</p>
+            </div>
+
+            <div class="field" id="headlineField">
+                <label for="headline">One-line headline</label>
+                <input type="text" id="headline" name="headline" placeholder="e.g. Backend engineer for e-commerce platforms">
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="At least 6 characters" required minlength="6">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+</div>
+
+<script src="DevHub.js"></script>
+<script>
+    const categoryGrid = document.getElementById("categoryGrid");
+    DH.CATEGORIES.forEach((cat, i) => {
+        const id = "cat_" + i;
+        const tile = document.createElement("label");
+        tile.className = "checkbox-tile";
+        tile.setAttribute("for", id);
+        tile.innerHTML = `<input type="checkbox" id="${id}" value="${cat}"> ${cat}`;
+        categoryGrid.appendChild(tile);
+    });
+
+    const roleDeveloper = document.getElementById("roleDeveloper");
+    const roleClient = document.getElementById("roleClient");
+    const categoryField = document.getElementById("categoryField");
+    const headlineField = document.getElementById("headlineField");
+
+    function syncRoleFields() {
+        const isDev = roleDeveloper.checked;
+        categoryField.style.display = isDev ? "block" : "none";
+        headlineField.style.display = isDev ? "block" : "none";
+    }
+    roleDeveloper.addEventListener("change", syncRoleFields);
+    roleClient.addEventListener("change", syncRoleFields);
+    syncRoleFields();
+
+    const form = document.getElementById("registerForm");
+    const formMessage = document.getElementById("formMessage");
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        formMessage.innerHTML = "";
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const location = document.getElementById("location").value.trim();
+        const headline = document.getElementById("headline").value.trim();
+        const password = document.getElementById("password").value;
+        const role = roleDeveloper.checked ? "developer" : "client";
+        const categories = Array.from(categoryGrid.querySelectorAll("input:checked")).map((i) => i.value);
+
+        if (!name || !email || password.length < 6) {
+            formMessage.innerHTML = `<div class="form-error">Please fill in your name, email and a password with at least 6 characters.</div>`;
+            return;
+        }
+        if (role === "developer" && categories.length === 0) {
+            formMessage.innerHTML = `<div class="form-error">Select at least one specialization so clients can find you.</div>`;
+            return;
+        }
+
+        const result = DH.registerUser({ name, email, password, role, categories, headline, location });
+        if (!result.ok) {
+            formMessage.innerHTML = `<div class="form-error">${result.error}</div>`;
+            return;
+        }
+        window.location.href = "dashboard.html";
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse projects — DevHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="DevHub.css">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="container">
+        <a href="DevHub.html" class="brand"><span class="brand-mark"></span>DevHub</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="DevHub.html">Home</a></li>
+            <li><a href="developers.html">Find developers</a></li>
+            <li><a href="jobs.html" class="active">Browse projects</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions" id="navAuthSlot"></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+</nav>
+
+<section class="section" style="padding-bottom:0;">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+        <div>
+            <span class="eyebrow">Open projects</span>
+            <h1 style="font-size:30px;margin:10px 0 6px;">Browse projects</h1>
+            <p style="color:var(--ink-soft);max-width:60ch;">Real work posted by clients, filterable by specialization.</p>
+        </div>
+        <button class="btn btn-signal" id="openPostJob" type="button">Post a project</button>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container grid-2">
+        <aside class="filter-panel">
+            <h4>Specialization</h4>
+            <div class="filter-group" id="filterCategories"></div>
+
+            <h4>Search</h4>
+            <div class="filter-group">
+                <input type="search" id="searchInput" placeholder="Search projects">
+            </div>
+
+            <button class="btn btn-ghost btn-sm btn-block" id="clearFilters" type="button">Clear filters</button>
+        </aside>
+
+        <div>
+            <div class="list-toolbar">
+                <span class="result-count" id="resultCount"></span>
+            </div>
+            <div class="card-list" id="jobList"></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="DevHub.html" class="brand" style="color:#fff;"><span class="brand-mark"></span>DevHub</a>
+                <p>The marketplace where developers, engineers and ethical hackers find real project work.</p>
+            </div>
+            <div>
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="developers.html">Find developers</a></li>
+                    <li><a href="jobs.html">Browse projects</a></li>
+                    <li><a href="jobs.html">Post a project</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="developers.html">Frontend &amp; Backend</a></li>
+                    <li><a href="developers.html">Full Stack</a></li>
+                    <li><a href="developers.html">Ethical Hacking</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="register.html">Sign up</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DevHub. All rights reserved.</span>
+            <span>Demo project — no real data leaves your browser.</span>
+        </div>
+    </div>
+</footer>
+
+<!-- Post a project modal -->
+<div class="modal-overlay" id="postJobModal">
+    <div class="modal">
+        <button class="modal-close" id="closePostJob" type="button" aria-label="Close">✕</button>
+        <h2>Post a project</h2>
+        <div id="postJobMessage"></div>
+        <form id="postJobForm" novalidate>
+            <div class="field">
+                <label for="jobTitle">Project title</label>
+                <input type="text" id="jobTitle" placeholder="e.g. Build a booking system for a salon" required>
+            </div>
+            <div class="field">
+                <label for="jobDescription">Description</label>
+                <textarea id="jobDescription" placeholder="What needs to be built? Include any must-have skills." required></textarea>
+            </div>
+            <div class="field">
+                <label for="jobBudget">Budget</label>
+                <input type="text" id="jobBudget" placeholder="e.g. ₹25,000 or ₹1,000/hr" required>
+            </div>
+            <div class="field">
+                <label for="jobType">Project type</label>
+                <select id="jobType">
+                    <option>Fixed price</option>
+                    <option>Contract</option>
+                    <option>Hourly</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Relevant specializations</label>
+                <div class="checkbox-grid" id="postJobCategories"></div>
+            </div>
+            <button type="submit" class="btn btn-signal btn-block">Post project</button>
+        </form>
+    </div>
+</div>
+
+<!-- Apply modal -->
+<div class="modal-overlay" id="applyModal">
+    <div class="modal">
+        <button class="modal-close" id="closeApply" type="button" aria-label="Close">✕</button>
+        <h2 id="applyJobTitle">Apply to project</h2>
+        <div id="applyMessage"></div>
+        <form id="applyForm" novalidate>
+            <div class="field">
+                <label for="applyText">Message to client</label>
+                <textarea id="applyText" placeholder="Briefly explain why you're a good fit and your availability." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send application</button>
+        </form>
+    </div>
+</div>
+
+<script src="DevHub.js"></script>
+<script>
+    const filterCategories = document.getElementById("filterCategories");
+    const activeCats = new Set();
+
+    DH.CATEGORIES.forEach((cat) => {
+        const label = document.createElement("label");
+        label.className = "filter-option";
+        label.innerHTML = `<input type="checkbox" value="${cat}"> ${cat}`;
+        label.querySelector("input").addEventListener("change", (e) => {
+            if (e.target.checked) activeCats.add(cat); else activeCats.delete(cat);
+            renderList();
+        });
+        filterCategories.appendChild(label);
+    });
+
+    document.getElementById("clearFilters").addEventListener("click", () => {
+        activeCats.clear();
+        filterCategories.querySelectorAll("input").forEach((i) => (i.checked = false));
+        document.getElementById("searchInput").value = "";
+        renderList();
+    });
+    document.getElementById("searchInput").addEventListener("input", renderList);
+
+    function renderList() {
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const jobs = DH.getJobs().filter((j) => j.status === "open");
+
+        const filtered = jobs.filter((j) => {
+            const matchesCategory = activeCats.size === 0 || j.categories.some((c) => activeCats.has(c));
+            const haystack = (j.title + " " + j.description).toLowerCase();
+            const matchesQuery = !query || haystack.includes(query);
+            return matchesCategory && matchesQuery;
+        });
+
+        const list = document.getElementById("jobList");
+        document.getElementById("resultCount").textContent = `${filtered.length} project${filtered.length === 1 ? "" : "s"} found`;
+
+        const user = DH.currentUser();
+        const applications = DH.getApplications();
+
+        if (filtered.length === 0) {
+            list.innerHTML = `<div class="empty-state"><h3>No projects match these filters</h3><p>Try clearing a filter or check back soon — new projects are posted regularly.</p></div>`;
+            return;
+        }
+
+        list.innerHTML = filtered.map((j) => {
+            const alreadyApplied = user && applications.some((a) => a.jobId === j.id && a.developerId === user.id);
+            const isOwnJob = user && user.id === j.clientId;
+            let actionHtml = `<a class="btn btn-primary btn-sm" href="login.html">Log in to apply</a>`;
+            if (user && user.role === "developer") {
+                actionHtml = alreadyApplied
+                    ? `<span class="chip chip-ok">Applied</span>`
+                    : `<button class="btn btn-primary btn-sm" data-job="${j.id}" data-title="${j.title}" onclick="openApply(this)">Apply</button>`;
+            } else if (isOwnJob) {
+                actionHtml = `<a class="btn btn-ghost btn-sm" href="dashboard.html">View applicants</a>`;
+            } else if (user && user.role === "client") {
+                actionHtml = `<span class="chip">Client account</span>`;
+            }
+
+            return `
+            <div class="job-card">
+                <div class="job-card-top">
+                    <div>
+                        <h3>${j.title}</h3>
+                        <div class="client">${j.clientName} · ${j.type} · posted ${DH.timeAgo(j.postedAt)}</div>
+                    </div>
+                    <div class="job-budget">${j.budget}</div>
+                </div>
+                <p class="job-desc">${j.description}</p>
+                <div class="tag-row">${j.categories.map((c) => `<span class="chip">${c}</span>`).join("")}</div>
+                <div class="job-card-bottom">
+                    <span></span>
+                    ${actionHtml}
+                </div>
+            </div>`;
+        }).join("");
+    }
+
+    /* ---------- post a project modal ---------- */
+    const postJobModal = document.getElementById("postJobModal");
+    const postJobCategories = document.getElementById("postJobCategories");
+    DH.CATEGORIES.forEach((cat, i) => {
+        const id = "postcat_" + i;
+        const tile = document.createElement("label");
+        tile.className = "checkbox-tile";
+        tile.setAttribute("for", id);
+        tile.innerHTML = `<input type="checkbox" id="${id}" value="${cat}"> ${cat}`;
+        postJobCategories.appendChild(tile);
+    });
+
+    document.getElementById("openPostJob").addEventListener("click", () => {
+        const user = DH.currentUser();
+        if (!user) { window.location.href = "login.html"; return; }
+        if (user.role !== "client") {
+            document.getElementById("postJobMessage").innerHTML = `<div class="form-error">Only client accounts can post projects. Sign up as a client to continue.</div>`;
+        } else {
+            document.getElementById("postJobMessage").innerHTML = "";
+        }
+        postJobModal.classList.add("open");
+    });
+    document.getElementById("closePostJob").addEventListener("click", () => postJobModal.classList.remove("open"));
+
+    document.getElementById("postJobForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = DH.currentUser();
+        const msgBox = document.getElementById("postJobMessage");
+        if (!user || user.role !== "client") {
+            msgBox.innerHTML = `<div class="form-error">Only client accounts can post projects.</div>`;
+            return;
+        }
+        const categories = Array.from(postJobCategories.querySelectorAll("input:checked")).map((i) => i.value);
+        const title = document.getElementById("jobTitle").value.trim();
+        const description = document.getElementById("jobDescription").value.trim();
+        const budget = document.getElementById("jobBudget").value.trim();
+        const type = document.getElementById("jobType").value;
+
+        if (!title || !description || !budget || categories.length === 0) {
+            msgBox.innerHTML = `<div class="form-error">Fill in every field and pick at least one specialization.</div>`;
+            return;
+        }
+
+        DH.postJob({ title, description, budget, type, categories }, user);
+        postJobModal.classList.remove("open");
+        document.getElementById("postJobForm").reset();
+        renderList();
+    });
+
+    /* ---------- apply modal ---------- */
+    const applyModal = document.getElementById("applyModal");
+    let activeJobId = null;
+
+    window.openApply = function (btn) {
+        activeJobId = btn.getAttribute("data-job");
+        document.getElementById("applyJobTitle").textContent = "Apply — " + btn.getAttribute("data-title");
+        document.getElementById("applyMessage").innerHTML = "";
+        document.getElementById("applyText").value = "";
+        applyModal.classList.add("open");
+    };
+    document.getElementById("closeApply").addEventListener("click", () => applyModal.classList.remove("open"));
+
+    document.getElementById("applyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = DH.currentUser();
+        const msgBox = document.getElementById("applyMessage");
+        const text = document.getElementById("applyText").value.trim();
+        if (!text) {
+            msgBox.innerHTML = `<div class="form-error">Add a short message before sending.</div>`;
+            return;
+        }
+        const result = DH.applyToJob(activeJobId, user, text);
+        if (!result.ok) {
+            msgBox.innerHTML = `<div class="form-error">${result.error}</div>`;
+            return;
+        }
+        applyModal.classList.remove("open");
+        renderList();
+    });
+
+    renderList();
+</script>
+</body>
+</html>
